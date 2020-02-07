@@ -56,9 +56,9 @@ public class Tools {
 上述代码中，我们对类使用了注解 `@SharedCreativeTab` ，类中的所有的物品和方块都将自动设置为一个共享的 CreativeTabs。当然你也可以将你也可以 `@SharedCreativeTab`注解到变量中，将可以设置单个物品的 CreativeTabs，例如：
 
 ```java
-@RegItem("swords")
+@RegItem
 @SharedCreativeTab("tools")
-public Item swords = new PGItem().setUnlocalizedName("swords");
+public Item swords = new PGItem();
 ```
 
 使用 CreativeTabRegister 中的 getTab(String key) 方法直接获取到实例。
