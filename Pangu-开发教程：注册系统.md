@@ -11,7 +11,7 @@ public class Items {
 }
 ```
 
-通过上述代码，我们就可以快速注册一个物品。但是为什么是一个？因为在注册时，对于静态的元素，可以直接获取到对象，所以可以成功注册 `item1` 。**但对于非静态的元素，将会从 InstanceHolder 获取类的实例。**但我们并未将实例注入 `InstanceHolder` ，所以注册器无法获取到对象，将无法注册。我们只需要给类添加 `@AutoWired` 注解即可自动注入到 `InstanceHolder` 中。之后 item2 便可注册成功。
+通过上述代码，我们就可以快速注册一个物品。但是为什么是一个？因为在注册时，对于静态的元素，可以直接获取到对象，所以可以成功注册 `item1` 。**但对于非静态的元素，将会从 InstanceHolder 获取类的实例。**但我们并未将实例注入 InstanceHolder ，所以注册器无法获取到对象，将无法注册。我们只需要给类添加 `@AutoWired` 注解即可自动注入到 `InstanceHolder` 中。之后 item2 便可注册成功。
 
 ## 注册名
 我们都知道对于大部分内容，Forge 都用 RegistryName 来标记。在注册元素前我们要先 `setRegistryName`  才能让元素注册。当然，你也可以选择手动传入名称。但是在 Pangu Core 中，我们提供了一个通过字段生成 RegistryName 的工具类 NameBuilder 来通过变量名称来生成 RegistryName。同时几乎所以内建的注册器（@RegBlock、@RegItem、…）都支持，**只要我们规范命名变量即可，无需手动往注解中传入名称**。比如：
